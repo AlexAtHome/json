@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { RouterLink } from '@angular/router'
 import { SwUpdate } from '@angular/service-worker'
@@ -14,12 +14,13 @@ import { filter } from 'rxjs'
 	},
 })
 export class FooterComponent {
+	private readonly swUpdate = inject(SwUpdate)
 	protected readonly currentYear = new Date().getFullYear()
 
 	protected readonly isUpdateButtonVisible = signal(false)
 
-	constructor(private readonly swUpdate: SwUpdate) {
-		swUpdate.versionUpdates
+	constructor() {
+		this.swUpdate.versionUpdates
 			.pipe(
 				filter((event) => event.type === 'VERSION_READY'),
 				takeUntilDestroyed()
