@@ -12,25 +12,25 @@
 		[style.tabSize]="indentSize()"
 	></textarea>
 	@if (output().error; as error) {
-	<div class="fixed lg:absolute w-full bottom-0 left-0 right-0 text-white bg-red-400 p-2 rounded-lg">
-		{{ error }}
-	</div>
+		<div class="fixed lg:absolute w-full bottom-0 left-0 right-0 text-white bg-red-400 p-2 rounded-lg">
+			{{ error }}
+		</div>
 	}
 </form>
 
 @if (output().data) {
-<app-output-toolbar
-	class="lg:col-start-2 lg:col-end-3 row-start-1 lg:row-start-1 lg:h-8"
-	[(indentSize)]="indentSize"
-	[(indentType)]="indentType"
-	[(encodeBase64)]="encodeBase64"
-	(copyClick)="copy()"
-	(downloadClick)="download()"
-	(resetClick)="reset()"
-/>
-<output
-	class="relative w-full h-full whitespace-pre-wrap font-mono lg:col-start-2 row-start-2"
-	[style.tabSize]="indentSize()"
-	[innerHTML]="encodedValue()"
-></output>
+	<app-output-toolbar
+		class="lg:col-start-2 lg:col-end-3 row-start-1 lg:row-start-1 lg:h-8"
+		[(indentSize)]="indentSize"
+		[(indentType)]="indentType"
+		[(encodeBase64)]="encodeBase64"
+		(copyClick)="copy()"
+		(downloadClick)="download()"
+		(resetClick)="reset()"
+	/>
+	<output
+		class="relative w-full h-full whitespace-pre-wrap font-mono lg:col-start-2 row-start-2"
+		[style.tabSize]="indentSize()"
+		[innerText]="encodedValue()"
+	></output>
 }

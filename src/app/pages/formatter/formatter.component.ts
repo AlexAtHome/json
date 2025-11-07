@@ -19,6 +19,7 @@ import type { Format, IndentSize, IndentType } from '@interfaces/json.interface'
 	},
 })
 export class FormatterComponent {
+	private readonly domParser = new DOMParser()
 	readonly indentType = signal<IndentType>('Spaces', { equal: isEqual })
 	readonly indentSize = signal<IndentSize>(2, { equal: isEqual })
 	protected readonly input = model<string>('')
@@ -41,6 +42,11 @@ export class FormatterComponent {
 					const size = Number(this.indentSize()) as IndentSize
 					return formatJson(this.decodedValue(), this.indentType(), size)
 				}
+				case 'xml': {
+					return {
+						data: this.decodedValue().trim() ? this.getFormattedXML() : '',
+					}
+				}
 				default: {
 					return {
 						data: this.decodedValue().trim(),
@@ -54,6 +60,35 @@ export class FormatterComponent {
 			}
 		}
 	})
+
+	private getFormattedXML(): string {
+		const sourceDoc = this.domParser.parseFromString(this.decodedValue(), 'application/xhtml+xml')
+		if (sourceDoc.documentElement.localName === 'parsererror') {
+			throw new Error(sourceDoc.documentElement.textContent || '')
+		}
+		// FIXME: Put indents in Firefox
+		// FIXME: Remove the header in Firefox
+		// TODO: Choose between spaces and tabs for indentation
+		const xsltDoc = this.domParser.parseFromString(
+			`<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:strip-space elements="*"/>
+	<xsl:template match="para[content-style][not(text())]">
+		<xsl:value-of select="normalize-space(.)"/>
+	</xsl:template>
+	<xsl:template match="node()|@*">
+		<xsl:copy><xsl:apply-templates select="node()|@*"/></xsl:copy>
+	</xsl:template>
+	<xsl:output indent="yes"/>
+</xsl:stylesheet>`,
+			'application/xml',
+		)
+		const xsltProcessor = new XSLTProcessor()
+		xsltProcessor.importStylesheet(xsltDoc)
+		const resultDoc = xsltProcessor.transformToDocument(sourceDoc)
+		console.log(resultDoc)
+		const resultXml = new XMLSerializer().serializeToString(resultDoc)
+		return resultXml
+	}
 
 	protected readonly encodedValue = computed(() => {
 		if (this.encodeBase64() && !this.output().error) {

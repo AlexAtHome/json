@@ -11,6 +11,6 @@ export interface Indent {
 	type: IndentType
 }
 
-export const formats = ['json', 'plain'] as const
+export const formats = ['json', 'plain', 'xml'] as const
 
 export type Format = (typeof formats)[number]
