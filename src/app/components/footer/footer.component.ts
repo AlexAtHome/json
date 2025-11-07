@@ -23,7 +23,7 @@ export class FooterComponent {
 		this.swUpdate.versionUpdates
 			.pipe(
 				filter((event) => event.type === 'VERSION_READY'),
-				takeUntilDestroyed()
+				takeUntilDestroyed(),
 			)
 			.subscribe(() => {
 				this.isUpdateButtonVisible.set(true)

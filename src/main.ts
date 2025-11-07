@@ -21,7 +21,7 @@ bootstrapApplication(AppComponent, {
 	providers: [
 		importProvidersFrom(
 			BrowserModule,
-			NgxBootstrapIconsModule.pick({ clipboard, indent, textIndentLeft, github, download, trash, wifiOff, codeSlash })
+			NgxBootstrapIconsModule.pick({ clipboard, indent, textIndentLeft, github, download, trash, wifiOff, codeSlash }),
 		),
 		provideAnimations(),
 		provideRouter(routes),
