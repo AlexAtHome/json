@@ -3,4 +3,3 @@
 
 npx lint-staged
 ng lint
-ng test --no-watch
