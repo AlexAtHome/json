@@ -1,29 +1,15 @@
 import { defineConfig, globalIgnores } from "eslint/config"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
-import js from "@eslint/js"
-import { FlatCompat } from "@eslint/eslintrc"
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const compat = new FlatCompat({
-	baseDirectory: __dirname,
-	recommendedConfig: js.configs.recommended,
-	allConfig: js.configs.all,
-})
+import angular from "angular-eslint"
+import tseslint from "typescript-eslint"
+import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended"
 
 export default defineConfig([
 	globalIgnores(["projects/**/*"]),
 	{
 		files: ["**/*.ts"],
 
-		extends: compat.extends(
-			"eslint:recommended",
-			"plugin:@typescript-eslint/recommended",
-			"plugin:@angular-eslint/recommended",
-			"plugin:@angular-eslint/template/process-inline-templates",
-			"plugin:prettier/recommended",
-		),
+		extends: [...tseslint.configs.recommended, ...angular.configs.tsRecommended, eslintPluginPrettierRecommended],
+		processor: angular.processInlineTemplates,
 
 		rules: {
 			"@angular-eslint/directive-selector": [
@@ -48,11 +34,12 @@ export default defineConfig([
 	{
 		files: ["**/*.html"],
 
-		extends: compat.extends(
-			"plugin:@angular-eslint/template/recommended",
-			"plugin:@angular-eslint/template/accessibility",
-		),
-
+		extends: [
+			// Apply the recommended Angular template rules
+			...angular.configs.templateRecommended,
+			// Apply the Angular template rules which focus on accessibility of our apps
+			...angular.configs.templateAccessibility,
+		],
 		rules: {
 			"@angular-eslint/template/prefer-self-closing-tags": ["error"],
 		},
