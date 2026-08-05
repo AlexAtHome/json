@@ -62,5 +62,8 @@
 		"typescript-eslint": "^8.65.0",
 		"vitest": "^4.1.10"
 	},
-	"license": "MIT"
+	"license": "MIT",
+	"imports": {
+		"#styles": "./src/styles.css"
+	}
 }

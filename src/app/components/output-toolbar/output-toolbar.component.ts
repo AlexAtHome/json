@@ -5,11 +5,12 @@ import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
 import { IndentSize, IndentType, indentSizes, indentTypes } from '@interfaces/json.interface'
 import { restoreIndent, saveIndent } from '@func/storage'
 import { SelectComponent } from '@components/select'
+import { Toggle } from '@components/toggle/toggle'
 
 @Component({
 	selector: 'app-output-toolbar',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [NgxBootstrapIconsModule, ButtonComponent, FormsModule, SelectComponent],
+	imports: [NgxBootstrapIconsModule, ButtonComponent, FormsModule, SelectComponent, Toggle],
 	templateUrl: './output-toolbar.component.html',
 	host: {
 		class: 'flex flex-row items-center flex-wrap gap-4',

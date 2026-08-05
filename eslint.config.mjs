@@ -42,6 +42,12 @@ export default defineConfig([
 		],
 		rules: {
 			"@angular-eslint/template/prefer-self-closing-tags": ["error"],
+			"@angular-eslint/template/label-has-associated-control": [
+				"error",
+				{
+					controlComponents: ["input", "meter", "output", "progress", "select", "textarea", "app-toggle"],
+				},
+			],
 		},
 	},
 ])

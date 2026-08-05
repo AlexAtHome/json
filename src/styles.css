@@ -33,6 +33,10 @@
 		grid-template-rows: auto auto 2rem 1fr;
 	}
 
+	label {
+		@apply flex items-center gap-2;
+	}
+
 	@media (width >=64rem) {
 		.formatter-layout {
 			grid-template-rows: auto 1fr;

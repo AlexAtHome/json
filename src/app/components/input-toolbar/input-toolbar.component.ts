@@ -3,12 +3,13 @@ import { FormsModule } from '@angular/forms'
 import { SelectComponent } from '@components/select'
 import { restoreFormat, saveFormat } from '@func/storage'
 import { formats, type Format } from '@interfaces/json.interface'
+import { Toggle } from '@components/toggle/toggle'
 
 @Component({
 	selector: 'app-input-toolbar',
 	templateUrl: './input-toolbar.component.html',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [FormsModule, SelectComponent],
+	imports: [FormsModule, SelectComponent, Toggle],
 	host: {
 		class: 'flex items-center gap-4',
 	},
