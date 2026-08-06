@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-
-import { ButtonComponent } from './button.component'
+import { Button } from './button'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 describe('ButtonComponent', () => {
-	let component: ButtonComponent
-	let fixture: ComponentFixture<ButtonComponent>
+	let component: Button
+	let fixture: ComponentFixture<Button>
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [ButtonComponent],
+			imports: [Button],
 		}).compileComponents()
 
-		fixture = TestBed.createComponent(ButtonComponent)
+		fixture = TestBed.createComponent(Button)
 		component = fixture.componentInstance
 		fixture.detectChanges()
 	})
