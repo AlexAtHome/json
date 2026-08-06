@@ -25,7 +25,6 @@ export class OutputToolbarComponent implements OnInit {
 
 	readonly downloadClick = output<void>()
 	readonly copyClick = output<void>()
-	readonly resetClick = output<void>()
 
 	ngOnInit(): void {
 		const storedSettings = restoreIndent()
@@ -46,9 +45,5 @@ export class OutputToolbarComponent implements OnInit {
 
 	public downloadOutput(): void {
 		this.downloadClick.emit()
-	}
-
-	public reset(): void {
-		this.resetClick.emit()
 	}
 }

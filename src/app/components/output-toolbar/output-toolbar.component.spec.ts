@@ -72,10 +72,4 @@ describe(OutputToolbarComponent.name, () => {
 		component.downloadOutput()
 		expect(component.downloadClick.emit).toHaveBeenCalled()
 	})
-
-	it('should send the reset signal', () => {
-		vi.spyOn(component.resetClick, 'emit')
-		component.reset()
-		expect(component.resetClick.emit).toHaveBeenCalled()
-	})
 })
