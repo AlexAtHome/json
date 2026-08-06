@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, model, signal } from '@angular/core'
+import { Component, computed, effect, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { InputToolbarComponent } from '@components/input-toolbar/input-toolbar.component'
 import { OutputToolbarComponent } from '@components/output-toolbar'
@@ -11,7 +11,6 @@ import type { Format, IndentSize, IndentType } from '@interfaces/json.interface'
 @Component({
 	selector: 'app-formatter',
 	templateUrl: './formatter.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [OutputToolbarComponent, InputToolbarComponent, FormsModule],
 	host: {
 		class: 'formatter-layout',
@@ -22,10 +21,10 @@ export class FormatterComponent {
 	private readonly domParser = new DOMParser()
 	readonly indentType = signal<IndentType>('Spaces', { equal: isEqual })
 	readonly indentSize = signal<IndentSize>(2, { equal: isEqual })
-	protected readonly input = model<string>('')
-	protected readonly decodeBase64 = model(false)
-	protected readonly encodeBase64 = model(false)
-	protected readonly format = model<Format>('json')
+	protected readonly input = signal<string>(sessionStorage.getItem('cached_input') ?? '')
+	protected readonly decodeBase64 = signal(false)
+	protected readonly encodeBase64 = signal(false)
+	protected readonly format = signal<Format>('json')
 
 	protected readonly decodedValue = computed(() => {
 		if (this.decodeBase64()) {
@@ -60,6 +59,12 @@ export class FormatterComponent {
 			}
 		}
 	})
+
+	constructor() {
+		effect(() => {
+			sessionStorage.setItem('cached_input', this.input())
+		})
+	}
 
 	private getFormattedXML(): string {
 		const sourceDoc = this.domParser.parseFromString(this.decodedValue(), 'application/xhtml+xml')
