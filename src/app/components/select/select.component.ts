@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, forwardRef } from '@angular/core'
+import { Component, forwardRef, input, model } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { IconName, NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
 
@@ -7,7 +7,6 @@ type ValueCallback<T> = (value: T) => void
 @Component({
 	selector: 'app-select',
 	templateUrl: './select.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgxBootstrapIconsModule],
 	providers: [
 		{
@@ -22,12 +21,12 @@ type ValueCallback<T> = (value: T) => void
 	},
 })
 export class SelectComponent<T> implements ControlValueAccessor {
-	@Input() icon?: IconName
-	@Input() label?: string
-	@Input() srOnlyLabel?: string
-	@Input() id?: string
-	@Input() value?: T
-	@Input() list: T[] = []
+	readonly icon = input<IconName>()
+	readonly label = input<string>()
+	readonly srOnlyLabel = input<string>()
+	readonly id = input<string>()
+	readonly value = model<T>()
+	readonly list = input<T[]>([])
 
 	public disabled = false
 
@@ -40,7 +39,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
 	}
 
 	writeValue(value: T): void {
-		this.value = value
+		this.value.set(value)
 	}
 
 	registerOnChange(fn: ValueCallback<T>): void {

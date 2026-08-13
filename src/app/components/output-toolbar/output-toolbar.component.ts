@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, model, OnInit, output } from '@angular/core'
+import { Component, model, OnInit, output } from '@angular/core'
 import { Button } from '@components/button'
 import { FormsModule } from '@angular/forms'
 import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
@@ -9,7 +9,6 @@ import { Toggle } from '@components/toggle/toggle'
 
 @Component({
 	selector: 'app-output-toolbar',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgxBootstrapIconsModule, Button, FormsModule, SelectComponent, Toggle],
 	templateUrl: './output-toolbar.component.html',
 	host: {

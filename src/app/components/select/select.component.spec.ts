@@ -51,7 +51,7 @@ describe('SelectComponent', () => {
 
 	it('should write the value', () => {
 		component.writeValue('test')
-		expect(component.value).toEqual('test')
+		expect(component.value()).toEqual('test')
 	})
 
 	it('should disable the component', () => {

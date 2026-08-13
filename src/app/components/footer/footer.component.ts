@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
+import { Component, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { RouterLink } from '@angular/router'
 import { SwUpdate } from '@angular/service-worker'
@@ -8,7 +8,6 @@ import { filter } from 'rxjs'
 	selector: 'app-footer',
 	imports: [RouterLink],
 	templateUrl: './footer.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'flex justify-between items-center text-black dark:text-white font-sans p-4',
 	},

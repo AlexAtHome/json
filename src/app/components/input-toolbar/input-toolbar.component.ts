@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, model, OnInit, output } from '@angular/core'
+import { Component, effect, model, OnInit, output } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { SelectComponent } from '@components/select'
 import { restoreFormat, saveFormat } from '@func/storage'
@@ -10,7 +10,6 @@ import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
 @Component({
 	selector: 'app-input-toolbar',
 	templateUrl: './input-toolbar.component.html',
-	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [FormsModule, Button, SelectComponent, Toggle, NgxBootstrapIconsModule],
 	host: {
 		class: 'flex items-center gap-4',
