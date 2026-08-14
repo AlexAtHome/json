@@ -1,15 +1,10 @@
-<app-input-toolbar
-	class="block row-start-3 lg:row-start-1"
-	(resetClick)="reset()"
-	[(decodeBase64)]="decodeBase64"
-	[(format)]="format"
-/>
-<form class="relative flex flex-col w-full lg:min-h-auto lg:h-full row-start-4 gap-4 lg:row-start-2 lg:row-span-2">
+<app-input-toolbar class="block" (resetClick)="reset()" [(decodeBase64)]="decodeBase64" [(format)]="format" />
+<form class="relative flex flex-col w-full lg:min-h-auto lg:h-full row-start-2 gap-4 lg:row-span-1">
 	<label class="sr-only" for="raw-input">Raw input</label>
 	<textarea
 		id="raw-input"
 		name="raw-input"
-		class="font-mono relative w-full bg-zinc-300 dark:bg-slate-950 h-full rounded-lg p-2 overflow-auto outline-purple-400/50 focus:outline outline-offset-2"
+		class="font-mono relative shrink-0 w-full min-h-72 h-auto bg-zinc-300 dark:bg-slate-950 lg:h-full rounded-lg p-2 overflow-auto outline-purple-400/50 focus:outline outline-offset-2"
 		placeholder="Put the raw input here..."
 		[class.outline-red]="!!output().error"
 		[class.outline]="!!output().error"
@@ -25,7 +20,7 @@
 
 @if (output().data) {
 	<app-output-toolbar
-		class="lg:col-start-2 lg:col-end-3 row-start-1 lg:row-start-1 lg:h-8"
+		class="lg:col-start-2 lg:col-end-3 lg:row-start-1 lg:h-8"
 		[(indentSize)]="indentSize"
 		[(indentType)]="indentType"
 		[(encodeBase64)]="encodeBase64"
@@ -33,7 +28,7 @@
 		(downloadClick)="download()"
 	/>
 	<output
-		class="relative w-full h-full whitespace-pre-wrap font-mono lg:col-start-2 row-start-2"
+		class="relative w-full h-full whitespace-pre-wrap font-mono lg:col-start-2 row-start-4 lg:row-start-2 wrap-break-word lg:overflow-scroll"
 		[style.tabSize]="indentSize()"
 		[innerText]="encodedValue()"
 	></output>
