@@ -66,7 +66,6 @@ export class FormatterComponent {
 	}
 
 	protected readonly encodedValue = computed(() => {
-		console.log(this.output().data)
 		if (this.encodeBase64() && !this.output().error) {
 			return btoa(this.output().data)
 		}
