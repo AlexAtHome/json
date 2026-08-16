@@ -1,11 +1,11 @@
 import { IndentSize, IndentType } from '@interfaces/json.interface'
 
-export interface FormatJsonOutput {
+export interface FormatOutput {
 	data: string
 	error?: string
 }
 
-export const formatJson = (value: string, indentType: IndentType, indentSize: IndentSize): FormatJsonOutput => {
+export const formatJson = (value: string, indentType: IndentType, indentSize: IndentSize): FormatOutput => {
 	let data = ''
 	let error = ''
 
