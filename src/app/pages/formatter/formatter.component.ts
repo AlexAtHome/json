@@ -19,13 +19,13 @@ import type { Format, IndentSize, IndentType } from '@interfaces/json.interface'
 	},
 })
 export class FormatterComponent {
-	private readonly domParser = new DOMParser()
 	readonly indentType = signal<IndentType>('Spaces', { equal: isEqual })
 	readonly indentSize = signal<IndentSize>(2, { equal: isEqual })
-	protected readonly input = signal<string>(sessionStorage.getItem('cached_input') ?? '')
-	protected readonly decodeBase64 = signal(false)
-	protected readonly encodeBase64 = signal(false)
-	protected readonly format = signal<Format>('json')
+	readonly input = signal<string>(sessionStorage.getItem('cached_input') ?? '')
+	readonly format = signal<Format>('json')
+
+	readonly decodeBase64 = signal(false)
+	readonly encodeBase64 = signal(false)
 
 	protected readonly decodedValue = computed(() => {
 		if (this.decodeBase64()) {

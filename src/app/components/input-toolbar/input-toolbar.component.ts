@@ -1,11 +1,11 @@
-import { Component, effect, model, OnInit, output } from '@angular/core'
+import { Component, effect, inject, model, OnInit, output } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { SelectComponent } from '@components/select'
-import { restoreFormat, saveFormat } from '@func/storage'
 import { formats, type Format } from '@interfaces/json.interface'
 import { Toggle } from '@components/toggle/toggle'
 import { Button } from '@components/button'
 import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
+import { FormatStorage } from '@func/storage'
 
 @Component({
 	selector: 'app-input-toolbar',
@@ -21,14 +21,16 @@ export class InputToolbarComponent implements OnInit {
 	readonly resetClick = output<void>()
 	protected readonly formats = formats
 
+	private readonly store = inject(FormatStorage)
+
 	constructor() {
 		effect(() => {
-			saveFormat(this.format())
+			this.store.saveFormat(this.format())
 		})
 	}
 
 	ngOnInit(): void {
-		const storedFormat = restoreFormat()
+		const storedFormat = this.store.restoreFormat()
 		if (storedFormat) {
 			this.format.set(storedFormat)
 		}

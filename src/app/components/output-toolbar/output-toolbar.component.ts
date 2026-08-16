@@ -1,11 +1,11 @@
-import { Component, model, OnInit, output } from '@angular/core'
+import { Component, inject, model, OnInit, output } from '@angular/core'
 import { Button } from '@components/button'
 import { FormsModule } from '@angular/forms'
 import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
 import { IndentSize, IndentType, indentSizes, indentTypes } from '@interfaces/json.interface'
-import { restoreIndent, saveIndent } from '@func/storage'
 import { SelectComponent } from '@components/select'
 import { Toggle } from '@components/toggle/toggle'
+import { FormatStorage } from '@func/storage'
 
 @Component({
 	selector: 'app-output-toolbar',
@@ -25,8 +25,10 @@ export class OutputToolbarComponent implements OnInit {
 	readonly downloadClick = output<void>()
 	readonly copyClick = output<void>()
 
+	private readonly store = inject(FormatStorage)
+
 	ngOnInit(): void {
-		const storedSettings = restoreIndent()
+		const storedSettings = this.store.restoreIndent()
 		if (storedSettings) {
 			this.indentSize.set(+storedSettings.size as IndentSize)
 			this.indentType.set(storedSettings.type)
@@ -35,7 +37,7 @@ export class OutputToolbarComponent implements OnInit {
 
 	public saveIndent(): void {
 		const indent = { size: this.indentSize(), type: this.indentType() }
-		saveIndent(indent)
+		this.store.saveIndent(indent)
 	}
 
 	public copyOutput(): void {

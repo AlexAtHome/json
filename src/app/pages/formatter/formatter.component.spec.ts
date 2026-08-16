@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { FormatterComponent } from './formatter.component'
-import { OutputToolbarComponent } from '@components/output-toolbar'
 import {
 	NgxBootstrapIconsModule,
 	clipboard,
@@ -11,6 +10,8 @@ import {
 	textIndentLeft,
 	trash,
 } from 'ngx-bootstrap-icons'
+import { describe, beforeEach, it, expect, vi } from 'vitest'
+import { FormatStorage } from '@func/storage'
 
 describe(FormatterComponent.name, () => {
 	let component: FormatterComponent
@@ -18,10 +19,15 @@ describe(FormatterComponent.name, () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [
-				FormatterComponent,
-				OutputToolbarComponent,
-				NgxBootstrapIconsModule.pick({ clipboard, indent, textIndentLeft, download, trash, codeSlash }),
+			imports: [NgxBootstrapIconsModule.pick({ clipboard, indent, textIndentLeft, download, trash, codeSlash })],
+			providers: [
+				{
+					provide: FormatStorage,
+					useValue: {
+						restoreFormat: vi.fn(),
+						saveFormat: vi.fn(),
+					},
+				},
 			],
 		}).compileComponents()
 
@@ -31,32 +37,30 @@ describe(FormatterComponent.name, () => {
 	})
 
 	it('should decode a string before converting to json', () => {
-		fixture.componentRef.setInput('decodeBase64', true)
+		component.decodeBase64.set(true)
 		component.indentType.set('Tabs')
 		const foo = { foo: 'bar' }
 		const expected = JSON.stringify(foo, null, '\t')
-
-		fixture.componentRef.setInput('input', 'eyJmb28iOiJiYXIifQ==')
-
+		component.input.set('eyJmb28iOiJiYXIifQ==')
 		expect(component.output().data).toBe(expected)
 	})
 
 	describe('when the json is invalid', () => {
 		it('contains the error text', () => {
-			fixture.componentRef.setInput('input', '{invalidjsonhere')
+			component.input.set('{invalidjsonhere')
 			expect(component.output().error).toBeTruthy()
 		})
 
 		it('does not prettify the output', () => {
 			const input = '{foo:bar'
-			fixture.componentRef.setInput('input', input)
+			component.input.set(input)
 			expect(component.output().data).toBe(input)
 		})
 	})
 
 	it('should trim a plain text', () => {
-		fixture.componentRef.setInput('format', 'plain')
-		fixture.componentRef.setInput('input', '   untrimmed     text    ')
+		component.format.set('plain')
+		component.input.set('   untrimmed     text    ')
 		expect(component.output().data).toBe('untrimmed     text')
 	})
 })
