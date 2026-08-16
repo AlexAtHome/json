@@ -1,14 +1,10 @@
-# Json
+# JSON and XML formatter
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.4.
+A web application that lets you pretty-print JSON and XML, as well as decode the input and encode the result into a base64 string.
 
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
 
 ## Build
 
@@ -16,12 +12,11 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `ng test` to execute the unit tests via [Vitest](https://vitest.dev).
 
-## Running end-to-end tests
+## Motivation
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+I've seen a lot of similar web apps, but they either work a bit slow, are infested with ads, or both.
+I couldn't bare to see my coworkers using these apps anymore, nor I wanted use them myself, so I decided to create this application.
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Desktop apps with similar functionality do exist, but I personally find it more convenient to use a web app in my browser.
