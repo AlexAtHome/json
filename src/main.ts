@@ -13,7 +13,7 @@ import {
 	wifiOff,
 	codeSlash,
 } from 'ngx-bootstrap-icons'
-import { provideRouter } from '@angular/router'
+import { provideRouter, withViewTransitions } from '@angular/router'
 import { routes } from './routes'
 import { provideServiceWorker } from '@angular/service-worker'
 
@@ -25,7 +25,7 @@ bootstrapApplication(AppComponent, {
 		),
 		provideZonelessChangeDetection(),
 		provideAnimations(),
-		provideRouter(routes),
+		provideRouter(routes, withViewTransitions()),
 		provideServiceWorker('ngsw-worker.js', {
 			enabled: !isDevMode(),
 			registrationStrategy: 'registerWhenStable:30000',

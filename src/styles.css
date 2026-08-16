@@ -25,6 +25,20 @@
 	::file-selector-button {
 		border-color: var(--color-gray-200, currentColor);
 	}
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		::view-transition-old(root),
+		::view-transition-new(root) {
+			animation-duration: 250ms;
+			animation-name: slide-in;
+			animation-timing-function: ease-in;
+		}
+
+		::view-transition-old(root) {
+			animation-name: slide-out;
+			animation-timing-function: ease-out;
+		}
+	}
 }
 
 @layer components {
@@ -62,4 +76,19 @@
 ::-webkit-scrollbar-corner,
 ::-webkit-scrollbar-button {
 	display: none;
+}
+
+@keyframes slide-in {
+	from {
+		transform: translateY(30px);
+		opacity: 0;
+	}
+}
+
+@keyframes slide-out {
+	to {
+		transform: scale(0.98);
+		opacity: 0;
+		z-index: 2;
+	}
 }
