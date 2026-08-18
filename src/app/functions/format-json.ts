@@ -1,20 +1,18 @@
-import { IndentSize, IndentType } from '@interfaces/json.interface'
-
-export interface FormatOutput {
-	data: string
-	error?: string
-}
+import type { FormatOutput, IndentSize, IndentType } from '@interfaces/json.interface'
 
 export const formatJson = (value: string, indentType: IndentType, indentSize: IndentSize): FormatOutput => {
-	let data = ''
-	let error = ''
-
-	if (!value) {
-		return { data, error }
+	if (!value.trim()) {
+		return { data: '' }
 	}
-
-	data = JSON.stringify(JSON.parse(value), null, indentType === 'Tabs' ? '\t' : indentSize)
-	error = ''
-
-	return { data, error }
+	try {
+		const indent = indentType === 'Tabs' ? '\t' : indentSize
+		return {
+			data: JSON.stringify(JSON.parse(value), null, indent),
+		}
+	} catch (err) {
+		return {
+			data: '',
+			error: err instanceof Error ? err.message : `${err}`,
+		}
+	}
 }

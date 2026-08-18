@@ -1,5 +1,4 @@
-import { IndentSize, IndentType } from '@interfaces/json.interface'
-import { FormatOutput } from './format-json'
+import type { FormatOutput, IndentSize, IndentType } from '@interfaces/json.interface'
 import xmlFormat from 'xml-formatter'
 
 export function formatXml(input: string, indentType: IndentType, indentSize: IndentSize): FormatOutput {
@@ -9,11 +8,18 @@ export function formatXml(input: string, indentType: IndentType, indentSize: Ind
 			data: '',
 		}
 	}
-	const resultXml = xmlFormat(trimmed, {
-		indentation: indentType === 'Tabs' ? '\t' : ' '.repeat(indentSize),
-		collapseContent: true,
-	})
-	return {
-		data: resultXml,
+	try {
+		const indentation = indentType === 'Tabs' ? '\t' : ' '.repeat(indentSize)
+		return {
+			data: xmlFormat(trimmed, {
+				indentation,
+				collapseContent: true,
+			}),
+		}
+	} catch (err) {
+		return {
+			data: '',
+			error: err instanceof Error ? err.message : `${err}`,
+		}
 	}
 }

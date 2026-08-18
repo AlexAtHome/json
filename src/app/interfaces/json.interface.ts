@@ -14,3 +14,8 @@ export interface Indent {
 export const formats = ['json', 'plain', 'xml'] as const
 
 export type Format = (typeof formats)[number]
+
+export interface FormatOutput {
+	data: string
+	error?: string
+}
