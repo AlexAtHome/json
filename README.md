@@ -20,3 +20,9 @@ I've seen a lot of similar web apps, but they either work a bit slow, are infest
 I couldn't bare to see my coworkers using these apps anymore, nor I wanted use them myself, so I decided to create this application.
 
 Desktop apps with similar functionality do exist, but I personally find it more convenient to use a web app in my browser.
+
+## Elephant in the room
+
+I do use an AI assistant on this project. For now - only for code review.
+
+While I'm certain the code I push here is at least OK, there is always going to be something that I might overlook. An extra pair of eyes, even artificial ones, would be useful.
