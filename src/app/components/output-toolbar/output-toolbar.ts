@@ -10,12 +10,12 @@ import { FormatStorage } from '@func/storage'
 @Component({
 	selector: 'app-output-toolbar',
 	imports: [NgxBootstrapIconsModule, Button, FormsModule, SelectComponent, Toggle],
-	templateUrl: './output-toolbar.component.html',
+	templateUrl: './output-toolbar.html',
 	host: {
 		class: 'flex flex-row items-center flex-wrap gap-4',
 	},
 })
-export class OutputToolbarComponent implements OnInit {
+export class OutputToolbar implements OnInit {
 	readonly indentSizes = indentSizes
 	readonly indentTypes = indentTypes
 	readonly indentSize = model<IndentSize>(4)

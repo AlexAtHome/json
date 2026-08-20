@@ -4,13 +4,13 @@ import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
 
 @Component({
 	selector: 'app-header',
-	templateUrl: './header.component.html',
+	templateUrl: './header.html',
 	imports: [NgxBootstrapIconsModule, RouterLink],
 	host: {
 		class: 'flex relative p-4 items-center justify-between',
 	},
 })
-export class HeaderComponent {
+export class Header {
 	readonly githubUrl = 'https://github.com/AlexAtHome/json'
 
 	protected isOffline = !navigator.onLine

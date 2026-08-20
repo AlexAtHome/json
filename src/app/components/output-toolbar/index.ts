@@ -1,1 +1,1 @@
-export * from './output-toolbar.component'
+export * from './output-toolbar'

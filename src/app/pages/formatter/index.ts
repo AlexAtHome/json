@@ -1,1 +1,1 @@
-export * from './formatter.component'
+export * from './formatter'

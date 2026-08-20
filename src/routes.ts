@@ -1,11 +1,11 @@
 import type { Routes } from '@angular/router'
-import { FormatterComponent } from '@pages/formatter'
+import { FormatterPage } from '@pages/formatter'
 
 export const routes: Routes = [
 	{
 		path: '',
 		pathMatch: 'full',
-		component: FormatterComponent,
+		component: FormatterPage,
 	},
 	{
 		path: 'privacy-policy',

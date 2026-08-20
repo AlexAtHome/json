@@ -9,13 +9,13 @@ import { FormatStorage } from '@func/storage'
 
 @Component({
 	selector: 'app-input-toolbar',
-	templateUrl: './input-toolbar.component.html',
+	templateUrl: './input-toolbar.html',
 	imports: [FormsModule, Button, SelectComponent, Toggle, NgxBootstrapIconsModule],
 	host: {
 		class: 'flex items-center gap-4',
 	},
 })
-export class InputToolbarComponent implements OnInit {
+export class InputToolbar implements OnInit {
 	readonly decodeBase64 = model(false)
 	readonly format = model<Format>('json')
 	readonly resetClick = output<void>()

@@ -1,6 +1,6 @@
 import { importProvidersFrom, isDevMode, provideZonelessChangeDetection } from '@angular/core'
 import { provideAnimations } from '@angular/platform-browser/animations'
-import { AppComponent } from './app/app.component'
+import { App } from './app/app'
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
 import {
 	clipboard,
@@ -17,7 +17,7 @@ import { provideRouter, withViewTransitions } from '@angular/router'
 import { routes } from './routes'
 import { provideServiceWorker } from '@angular/service-worker'
 
-bootstrapApplication(AppComponent, {
+bootstrapApplication(App, {
 	providers: [
 		importProvidersFrom(
 			BrowserModule,

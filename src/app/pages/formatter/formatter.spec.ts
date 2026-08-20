@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { FormatterComponent } from './formatter.component'
+import { FormatterPage } from './formatter'
 import {
 	NgxBootstrapIconsModule,
 	clipboard,
@@ -13,9 +13,9 @@ import {
 import { describe, beforeEach, it, expect, vi } from 'vitest'
 import { FormatStorage } from '@func/storage'
 
-describe(FormatterComponent.name, () => {
-	let component: FormatterComponent
-	let fixture: ComponentFixture<FormatterComponent>
+describe(FormatterPage.name, () => {
+	let component: FormatterPage
+	let fixture: ComponentFixture<FormatterPage>
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
@@ -31,7 +31,7 @@ describe(FormatterComponent.name, () => {
 			],
 		}).compileComponents()
 
-		fixture = TestBed.createComponent(FormatterComponent)
+		fixture = TestBed.createComponent(FormatterPage)
 		component = fixture.componentInstance
 		fixture.detectChanges()
 	})

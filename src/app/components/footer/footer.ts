@@ -7,15 +7,14 @@ import { filter } from 'rxjs'
 @Component({
 	selector: 'app-footer',
 	imports: [RouterLink],
-	templateUrl: './footer.component.html',
+	templateUrl: './footer.html',
 	host: {
 		class: 'flex justify-between items-center text-black dark:text-white font-sans p-4',
 	},
 })
-export class FooterComponent {
+export class Footer {
 	private readonly swUpdate = inject(SwUpdate)
 	protected readonly currentYear = new Date().getFullYear()
-
 	protected readonly isUpdateButtonVisible = signal(false)
 
 	constructor() {

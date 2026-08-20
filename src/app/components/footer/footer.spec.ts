@@ -1,23 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { FooterComponent } from './footer.component'
+import { Footer } from './footer'
 import { RouterTestingModule } from '@angular/router/testing'
 import { provideServiceWorker } from '@angular/service-worker'
 
-describe('FooterComponent', () => {
-	let component: FooterComponent
-	let fixture: ComponentFixture<FooterComponent>
+describe(Footer.name, () => {
+	let component: Footer
+	let fixture: ComponentFixture<Footer>
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			imports: [RouterTestingModule, FooterComponent],
+			imports: [RouterTestingModule, Footer],
 			providers: [
 				provideServiceWorker('sw-test.js', {
 					enabled: false,
 				}),
 			],
 		})
-		fixture = TestBed.createComponent(FooterComponent)
+		fixture = TestBed.createComponent(Footer)
 		component = fixture.componentInstance
 		fixture.detectChanges()
 	})

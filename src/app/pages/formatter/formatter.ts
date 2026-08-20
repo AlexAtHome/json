@@ -1,7 +1,7 @@
 import { Component, computed, effect, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { InputToolbarComponent } from '@components/input-toolbar/input-toolbar.component'
-import { OutputToolbarComponent } from '@components/output-toolbar'
+import { InputToolbar } from '@components/input-toolbar/input-toolbar'
+import { OutputToolbar } from '@components/output-toolbar'
 import copy from '@func/copy'
 import download from '@func/download'
 import { formatJson } from '@func/format-json'
@@ -11,14 +11,14 @@ import type { Format, IndentSize, IndentType } from '@interfaces/json.interface'
 
 @Component({
 	selector: 'app-formatter',
-	templateUrl: './formatter.component.html',
-	imports: [OutputToolbarComponent, InputToolbarComponent, FormsModule],
+	templateUrl: './formatter.html',
+	imports: [OutputToolbar, InputToolbar, FormsModule],
 	host: {
 		class: 'formatter-layout',
 		role: 'application',
 	},
 })
-export class FormatterComponent {
+export class FormatterPage {
 	readonly indentType = signal<IndentType>('Spaces', { equal: isEqual })
 	readonly indentSize = signal<IndentSize>(2, { equal: isEqual })
 	readonly input = signal<string>(sessionStorage.getItem('cached_input') ?? '')

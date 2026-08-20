@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { OutputToolbarComponent } from './output-toolbar.component'
+import { OutputToolbar } from './output-toolbar'
 import {
 	NgxBootstrapIconsModule,
 	clipboard,
@@ -12,9 +12,9 @@ import {
 import { FormatStorage } from '@func/storage'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-describe(OutputToolbarComponent.name, () => {
-	let component: OutputToolbarComponent
-	let fixture: ComponentFixture<OutputToolbarComponent>
+describe(OutputToolbar.name, () => {
+	let component: OutputToolbar
+	let fixture: ComponentFixture<OutputToolbar>
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
@@ -30,7 +30,7 @@ describe(OutputToolbarComponent.name, () => {
 			],
 		}).compileComponents()
 
-		fixture = TestBed.createComponent(OutputToolbarComponent)
+		fixture = TestBed.createComponent(OutputToolbar)
 		component = fixture.componentInstance
 		fixture.detectChanges()
 	})
@@ -46,7 +46,7 @@ describe(OutputToolbarComponent.name, () => {
 			type: 'Tabs',
 		})
 		fixture.destroy()
-		fixture = TestBed.createComponent(OutputToolbarComponent)
+		fixture = TestBed.createComponent(OutputToolbar)
 		component = fixture.componentInstance
 		fixture.detectChanges()
 
